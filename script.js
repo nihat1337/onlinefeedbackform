@@ -12,8 +12,8 @@ const QR_SERVICE = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&mar
 // The online database (Supabase).
 // This key is PUBLIC on purpose: the database itself decides what visitors may do
 // (read reviews, add a review, vote, delete their OWN review). Nothing else.
-const SUPABASE_URL = "PASTE_SUPABASE_URL_HERE";
-const SUPABASE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://hvivkznvpjlrzjgnxfpf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iVcefbrttK5YMx3O5Q28_Q_Rv6W38Uv";
 
 // How often we ask the database for new reviews (5000 ms = 5 seconds)
 const REFRESH_EVERY = 5000;
