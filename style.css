@@ -1,7 +1,3 @@
-/* =========================================================
-   1. COLORS (CSS variables)
-   Every color is written ONCE here. Dark mode only swaps these values.
-   ========================================================= */
 :root {
     --bg: #f4f5f7;
     --card: #ffffff;
@@ -9,12 +5,12 @@
     --text: #202124;
     --muted: #5f6368;
     --border: #dadce0;
-    --header-bg: #1b2a41;          /* dark navy for the top part */
-    --primary: #1a73e8;            /* blue: buttons and selected things */
+    --header-bg: #1b2a41;
+    --primary: #1a73e8;
     --primary-dark: #1558b0;
-    --primary-soft: #e8f0fe;       /* very light blue backgrounds */
+    --primary-soft: #e8f0fe;
     --focus-ring: rgba(26, 115, 232, 0.25);
-    --on-primary: #ffffff;         /* text color on top of the primary color */
+    --on-primary: #ffffff;
     --star: #f5a623;
     --danger: #d93025;
     --success-bg: #e6f4ea;
@@ -22,7 +18,6 @@
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* When <body> has the class "dark", these values replace the ones above */
 body.dark {
     --bg: #121417;
     --card: #1c1f24;
@@ -39,25 +34,21 @@ body.dark {
     --success-bg: #1e3a2a;
     --success-text: #81c995;
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
-    color-scheme: dark;            /* makes the browser's own inputs and dropdowns dark too */
+    color-scheme: dark;
 }
 
-/* =========================================================
-   2. BASICS
-   ========================================================= */
 * {
-    box-sizing: border-box;        /* padding and border are counted inside the width */
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Anything with the "hidden" attribute is never shown, even if another rule sets display */
 [hidden] {
     display: none !important;
 }
 
 html {
-    scroll-behavior: smooth;       /* the "Write a review" link scrolls smoothly */
+    scroll-behavior: smooth;
 }
 
 body {
@@ -88,13 +79,10 @@ h3 {
     font-size: 0.8rem;
 }
 
-/* =========================================================
-   3. HERO (the dark top part)
-   ========================================================= */
 .hero {
     background-color: var(--header-bg);
     color: white;
-    padding: 0 20px 120px;         /* big bottom padding: the cards overlap this space */
+    padding: 0 20px 120px;
 }
 
 .nav,
@@ -148,13 +136,12 @@ h3 {
 }
 
 .hero h1 {
-    font-size: clamp(2rem, 5vw, 3.2rem);  /* min 2rem, grows with the screen, max 3.2rem */
+    font-size: clamp(2rem, 5vw, 3.2rem);
     font-weight: 700;
     line-height: 1.15;
     margin: 18px 0 12px;
 }
 
-/* The word "matters" in the same gold as the stars */
 .highlight {
     color: var(--star);
 }
@@ -200,23 +187,20 @@ h3 {
     gap: 12px;
 }
 
-/* =========================================================
-   4. PAGE LAYOUT (flexbox)
-   ========================================================= */
 .container {
     position: relative;
     z-index: 2;
     display: flex;
-    flex-wrap: wrap;               /* on a small screen the cards go one under the other */
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 24px;
     max-width: 1100px;
-    margin: -80px auto 0;          /* negative margin pulls the cards UP over the hero */
+    margin: -80px auto 0;
     padding: 0 20px;
 }
 
 .card {
-    flex: 1 1 400px;               /* grow, shrink, start at 400px wide */
+    flex: 1 1 400px;
     background-color: var(--card);
     border-radius: 12px;
     padding: 28px;
@@ -233,7 +217,7 @@ h3 {
 }
 
 .card-head .muted {
-    white-space: nowrap;           /* keep "Step 1 of 3" on one line */
+    white-space: nowrap;
 }
 
 .head-right {
@@ -242,7 +226,6 @@ h3 {
     gap: 10px;
 }
 
-/* "● Live" = we can reach the database. JavaScript adds "offline" when we can't. */
 .live {
     font-size: 0.8rem;
     font-weight: 600;
@@ -265,9 +248,6 @@ h3 {
     padding: 32px 20px;
 }
 
-/* =========================================================
-   5. THE STEP TRACKER  ① —— ② —— ③
-   ========================================================= */
 .stepper {
     list-style: none;
     display: flex;
@@ -286,10 +266,9 @@ h3 {
 }
 
 .stepper-item:last-child {
-    flex: none;                    /* the last one has no line after it */
+    flex: none;
 }
 
-/* The line between two circles (a pseudo-element, no extra HTML) */
 .stepper-item:not(:last-child)::after {
     content: "";
     flex: 1;
@@ -313,7 +292,6 @@ h3 {
     transition: all 0.3s;
 }
 
-/* The step you are on now */
 .stepper-item.active {
     color: var(--text);
 }
@@ -325,16 +303,15 @@ h3 {
     box-shadow: 0 0 0 4px var(--focus-ring);
 }
 
-/* Finished steps: the number is replaced by a ✓ */
 .stepper-item.done .stepper-dot {
     background-color: var(--primary);
     border-color: var(--primary);
     color: var(--on-primary);
-    font-size: 0;                  /* hide the number... */
+    font-size: 0;
 }
 
 .stepper-item.done .stepper-dot::before {
-    content: "✓";                  /* ...and show a tick instead */
+    content: "✓";
     font-size: 1rem;
 }
 
@@ -342,7 +319,6 @@ h3 {
     background-color: var(--primary);
 }
 
-/* Each step slides in when it appears */
 .step {
     animation: slide-in 0.35s ease;
 }
@@ -358,13 +334,10 @@ h3 {
     }
 }
 
-/* =========================================================
-   6. FORM FIELDS
-   ========================================================= */
 .field {
     margin-bottom: 18px;
-    border: none;                  /* fieldsets have a border by default */
-    min-width: 0;                  /* lets a fieldset shrink on small phones */
+    border: none;
+    min-width: 0;
 }
 
 label,
@@ -393,7 +366,6 @@ textarea {
     resize: vertical;
 }
 
-/* :focus = the field you are typing in now */
 input:focus,
 select:focus,
 textarea:focus {
@@ -402,7 +374,6 @@ textarea:focus {
     box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-/* :user-invalid = a field the user already touched and filled in wrong */
 input:user-invalid,
 select:user-invalid {
     border-color: var(--danger);
@@ -424,10 +395,9 @@ select:user-invalid {
 }
 
 .field .check-line {
-    margin-top: 10px;              /* space between the name box and the checkbox */
+    margin-top: 10px;
 }
 
-/* A switched-off field (the name box when "anonymous" is ticked) */
 input:disabled {
     opacity: 0.55;
     cursor: not-allowed;
@@ -440,7 +410,6 @@ input:disabled {
     transition: color 0.2s;
 }
 
-/* JavaScript adds "warn" when the comment is almost full */
 .counter.warn {
     color: var(--danger);
     font-weight: 600;
@@ -461,9 +430,6 @@ input:disabled {
     font-weight: 600;
 }
 
-/* =========================================================
-   7. STAR RATING (only HTML + CSS make the stars work)
-   ========================================================= */
 .rating-box {
     display: flex;
     align-items: center;
@@ -479,7 +445,6 @@ input:disabled {
     line-height: 1;
 }
 
-/* JavaScript adds "bounce" every time a star is chosen */
 .emoji-face.bounce {
     animation: bounce 0.5s ease;
 }
@@ -492,12 +457,11 @@ input:disabled {
 
 .stars {
     display: flex;
-    flex-direction: row-reverse;   /* HTML order 5,4,3,2,1 → shown as 1,2,3,4,5 */
+    flex-direction: row-reverse;
     justify-content: flex-end;
     gap: 4px;
 }
 
-/* Hide the round radio circles but keep them usable with the keyboard */
 .stars input {
     position: absolute;
     opacity: 0;
@@ -512,9 +476,6 @@ input:disabled {
     transition: color 0.15s, transform 0.15s;
 }
 
-/* "~" means "every sibling AFTER this one".
-   Because the order is reversed, "after" = the stars on the LEFT.
-   So: the checked star + all stars to its left turn gold. Same on hover. */
 .stars input:checked ~ label,
 .stars label:hover,
 .stars label:hover ~ label {
@@ -525,7 +486,6 @@ input:disabled {
     transform: scale(1.2);
 }
 
-/* Keyboard users: show which star has focus */
 .stars input:focus-visible + label {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
@@ -537,9 +497,6 @@ input:disabled {
     margin-top: 4px;
 }
 
-/* =========================================================
-   8. RADIO + CHECKBOX "PILLS"
-   ========================================================= */
 .options {
     display: flex;
     flex-wrap: wrap;
@@ -554,7 +511,7 @@ input:disabled {
     margin: 0;
     padding: 7px 15px;
     border: 1px solid var(--border);
-    border-radius: 999px;          /* very round = pill shape */
+    border-radius: 999px;
     cursor: pointer;
     transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
 }
@@ -565,18 +522,14 @@ input:disabled {
 }
 
 .option input {
-    accent-color: var(--primary);  /* colors the browser's own radio/checkbox */
+    accent-color: var(--primary);
 }
 
-/* :has() = "a label that HAS a checked input inside" → highlight the whole pill */
 .option:has(input:checked) {
     border-color: var(--primary);
     background-color: var(--primary-soft);
 }
 
-/* =========================================================
-   9. BUTTONS
-   ========================================================= */
 .btn {
     display: inline-block;
     font: inherit;
@@ -618,7 +571,6 @@ input:disabled {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-/* A see-through button for the dark header */
 .btn-outline-light {
     background-color: transparent;
     color: white;
@@ -629,7 +581,6 @@ input:disabled {
     background-color: rgba(255, 255, 255, 0.1);
 }
 
-/* While sending, the button can't be clicked */
 .btn:disabled {
     opacity: 0.6;
     cursor: wait;
@@ -644,12 +595,9 @@ input:disabled {
 }
 
 #next-btn {
-    margin-left: auto;             /* pushes the Next button to the right */
+    margin-left: auto;
 }
 
-/* =========================================================
-   10. RESULTS: SUMMARY, BARS, MOST LIKED
-   ========================================================= */
 .summary {
     display: flex;
     flex-wrap: wrap;
@@ -694,11 +642,11 @@ input:disabled {
 }
 
 .bar-row span:first-child {
-    width: 32px;                   /* same width for every "5 ★" label, so the bars line up */
+    width: 32px;
 }
 
 .bar {
-    flex: 1;                       /* the bar takes all the free space in the row */
+    flex: 1;
     height: 10px;
     background-color: var(--border);
     border-radius: 999px;
@@ -707,10 +655,10 @@ input:disabled {
 
 .bar-fill {
     height: 100%;
-    width: 0;                      /* JavaScript changes this width, e.g. "60%" */
+    width: 0;
     background-color: var(--star);
     border-radius: 999px;
-    transition: width 0.7s ease;   /* the bar grows smoothly */
+    transition: width 0.7s ease;
 }
 
 .bar-count {
@@ -745,9 +693,6 @@ input:disabled {
     color: var(--primary);
 }
 
-/* =========================================================
-   11. RESULTS: SEARCH BAR + THE LIST OF FEEDBACK
-   ========================================================= */
 .toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -755,11 +700,11 @@ input:disabled {
 }
 
 .toolbar input {
-    flex: 1 1 100%;                /* the search box gets a full row */
+    flex: 1 1 100%;
 }
 
 .toolbar select {
-    flex: 1;                       /* the two dropdowns share the next row */
+    flex: 1;
 }
 
 .showing {
@@ -786,7 +731,7 @@ input:disabled {
     flex-direction: column;
     gap: 12px;
     max-height: 620px;
-    overflow-y: auto;              /* scroll inside the card if there are many */
+    overflow-y: auto;
     padding: 4px;
 }
 
@@ -803,7 +748,6 @@ input:disabled {
     box-shadow: var(--shadow);
 }
 
-/* The feedback that was just sent glows for a moment */
 .review.is-new {
     animation: new-review 1.6s ease;
 }
@@ -916,7 +860,6 @@ input:disabled {
     color: var(--primary);
 }
 
-/* JavaScript adds "voted" after you click it */
 .helpful-btn.voted {
     background-color: var(--primary);
     border-color: var(--primary);
@@ -939,40 +882,35 @@ input:disabled {
     background-color: rgba(239, 68, 68, 0.12);
 }
 
-/* =========================================================
-   12. TOAST MESSAGE + CONFETTI
-   ========================================================= */
 .toast {
-    position: fixed;               /* stays in the same place even when you scroll */
+    position: fixed;
     left: 50%;
     bottom: 24px;
     z-index: 50;
     max-width: 90vw;
     padding: 14px 24px;
     border-radius: 8px;
-    background-color: var(--text);   /* the opposite of the page: dark in light mode, light in dark mode */
+    background-color: var(--text);
     color: var(--card);
     font-weight: 600;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    opacity: 0;                    /* invisible... */
-    visibility: hidden;            /* ...and can't be clicked */
-    transform: translate(-50%, 30px);   /* -50% centers it, 30px puts it a bit lower */
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 30px);
     transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
 }
 
-/* JavaScript adds "show" → the toast fades in and slides up */
 .toast.show {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0);
 }
 
-/* Each confetti piece is a <span> that JavaScript creates */
 .confetti {
     position: fixed;
     top: -40px;
     z-index: 100;
-    pointer-events: none;          /* you can still click things under it */
+    pointer-events: none;
     animation: fall 2.6s linear forwards;
 }
 
@@ -982,11 +920,8 @@ input:disabled {
     }
 }
 
-/* =========================================================
-   13. POP-UP WINDOW: QR CODE + NFC
-   ========================================================= */
 .share-dialog {
-    margin: auto;                  /* center it on the screen */
+    margin: auto;
     padding: 0;
     border: none;
     border-radius: 12px;
@@ -996,7 +931,6 @@ input:disabled {
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
 
-/* ::backdrop = the dark layer behind the pop-up */
 .share-dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.55);
 }
@@ -1012,7 +946,6 @@ input:disabled {
     text-align: center;
 }
 
-/* The QR code always has a white frame, even in dark mode, so cameras can read it */
 .qr {
     width: 260px;
     height: 260px;
@@ -1028,12 +961,6 @@ input:disabled {
     word-break: break-all;
 }
 
-
-/* =========================================================
-   14. DIFFERENT SCREEN SIZES (@media)
-   ========================================================= */
-
-/* Big screens: the form stays on screen while you scroll the reviews */
 @media (min-width: 900px) {
     .form-card {
         position: sticky;
@@ -1041,14 +968,13 @@ input:disabled {
     }
 }
 
-/* Phones */
 @media (max-width: 500px) {
     .card {
         padding: 20px;
     }
 
     .stepper-label {
-        display: none;             /* only the circles, the words don't fit */
+        display: none;
     }
 
     .rating-box {
@@ -1066,7 +992,6 @@ input:disabled {
     }
 }
 
-/* People who turned off animations in their computer settings */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

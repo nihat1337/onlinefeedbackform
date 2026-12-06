@@ -6,10 +6,8 @@
     <meta name="description" content="Online feedback form: rate us and tell us what you think.">
     <title>Online Feedback Form</title>
 
-    <!-- The little icon in the browser tab (an emoji drawn as an image) -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
 
-    <!-- Font from Google Fonts (if there is no internet, the browser uses a normal font instead) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +16,6 @@
 </head>
 <body>
 
-    <!-- ===================== HERO (the colorful top part) ===================== -->
     <header class="hero">
         <nav class="nav">
             <a href="#" class="logo">💬 Online Feedback</a>
@@ -30,7 +27,6 @@
             <h1>Your opinion <span class="highlight">matters</span> to us</h1>
             <p class="hero-text">Tell us what you think. Every review helps us get better.</p>
 
-            <!-- Live numbers. JavaScript fills them in. -->
             <div class="hero-stats">
                 <div class="hero-stat">
                     <strong id="hero-total">0</strong>
@@ -47,9 +43,7 @@
             </div>
 
             <div class="hero-buttons">
-                <!-- A link to a place on the same page: href="#id" -->
                 <a href="#form-card" class="btn btn-light">Write a review ↓</a>
-                <!-- JavaScript shows only the button that makes sense on this device -->
                 <button type="button" id="qr-btn" class="btn btn-outline-light" hidden>📱 Open on your phone</button>
                 <button type="button" id="nfc-open-btn" class="btn btn-outline-light" hidden>📲 Write NFC sticker</button>
             </div>
@@ -58,14 +52,12 @@
 
     <main class="container">
 
-        <!-- ===================== LEFT: THE FORM ===================== -->
         <section class="card form-card" id="form-card">
             <div class="card-head">
                 <h2>Share your experience</h2>
                 <span class="muted">Step <span id="step-number">1</span> of 3</span>
             </div>
 
-            <!-- The progress tracker: 1 → 2 → 3 -->
             <ol class="stepper">
                 <li class="stepper-item active">
                     <span class="stepper-dot">1</span>
@@ -81,16 +73,12 @@
                 </li>
             </ol>
 
-            <!-- novalidate = "browser, don't check the whole form at once".
-                 We check ONE step at a time with JavaScript instead. -->
             <form id="feedback-form" novalidate>
 
-                <!-- ---------- STEP 1: ABOUT YOU ---------- -->
                 <div class="step">
                     <div class="field">
                         <label for="name">Your name</label>
                         <input type="text" id="name" name="name" placeholder="Your full name" required minlength="2">
-                        <!-- Ticking this switches the name box off, so no name is needed -->
                         <label class="check-line">
                             <input type="checkbox" id="anonymous" name="anonymous">
                             🕶️ Continue as anonymous (don't show my name)
@@ -99,7 +87,6 @@
 
                     <div class="field">
                         <label for="email">Email <span class="hint">(optional, only if you want a reply)</span></label>
-                        <!-- Not "required": it can stay empty. But if something is typed, type="email" checks it. -->
                         <input type="email" id="email" name="email" placeholder="you@example.com">
                     </div>
 
@@ -117,7 +104,6 @@
 
                 </div>
 
-                <!-- ---------- STEP 2: RATING ---------- -->
                 <div class="step" hidden>
                     <fieldset class="field">
                         <legend>How was your experience?</legend>
@@ -125,8 +111,6 @@
                         <div class="rating-box">
                             <span id="emoji-face" class="emoji-face">🤔</span>
                             <div>
-                                <!-- The stars are written 5 → 1 on purpose. CSS (row-reverse) shows them 1 → 5.
-                                     This lets one CSS rule color "the chosen star and every star before it". -->
                                 <div class="stars">
                                     <input type="radio" id="star5" name="rating" value="5">
                                     <label for="star5" title="5 stars">★</label>
@@ -149,18 +133,15 @@
                         <p id="rating-error" class="error"></p>
                     </fieldset>
 
-                    <!-- Radio: only ONE answer (they share the same name) -->
                     <fieldset class="field">
                         <legend>Would you recommend us to a friend?</legend>
                         <div class="options">
-                            <!-- The label wraps the input, so clicking the text also selects it -->
                             <label class="option"><input type="radio" name="recommend" value="yes" required> 👍 Yes</label>
                             <label class="option"><input type="radio" name="recommend" value="maybe"> 🤔 Maybe</label>
                             <label class="option"><input type="radio" name="recommend" value="no"> 👎 No</label>
                         </div>
                     </fieldset>
 
-                    <!-- Checkbox: MANY answers -->
                     <fieldset class="field">
                         <legend>What did you like? <span class="hint">(optional)</span></legend>
                         <div class="options">
@@ -173,7 +154,6 @@
                     </fieldset>
                 </div>
 
-                <!-- ---------- STEP 3: COMMENT ---------- -->
                 <div class="step" hidden>
                     <p id="recap" class="recap"></p>
 
@@ -185,17 +165,14 @@
                     </div>
                 </div>
 
-                <!-- ---------- BUTTONS ---------- -->
                 <div class="form-nav">
                     <button type="button" id="back-btn" class="btn btn-ghost" hidden>← Back</button>
-                    <!-- type="submit": clicking it (or pressing Enter) sends the "submit" event -->
                     <button type="submit" id="next-btn" class="btn btn-primary">Next →</button>
                 </div>
 
             </form>
         </section>
 
-        <!-- ===================== RIGHT: THE RESULTS ===================== -->
         <section class="card results-card">
             <div class="card-head">
                 <h2>What people say</h2>
@@ -205,7 +182,6 @@
                 </div>
             </div>
 
-            <!-- Average score + one bar per star rating -->
             <div class="summary">
                 <div class="score-box">
                     <span id="avg-score" class="avg-score">0.0</span>
@@ -242,14 +218,12 @@
                 </div>
             </div>
 
-            <!-- Top 3 things people liked -->
             <div class="top-liked">
                 <h3>Most liked</h3>
                 <ol id="top-liked-list" class="top-liked-list"></ol>
                 <p id="top-liked-empty" class="muted small">Nothing yet.</p>
             </div>
 
-            <!-- Search, filter and sort -->
             <div class="toolbar">
                 <input type="search" id="search" placeholder="🔍 Search feedback..." aria-label="Search feedback">
                 <select id="filter" aria-label="Filter by rating">
@@ -270,13 +244,11 @@
             </div>
             <p id="showing" class="muted small showing"></p>
 
-            <!-- Shown when there is nothing to show -->
             <div id="empty-state" class="empty-state">
                 <span class="empty-icon">📭</span>
                 <p id="empty-text">Loading feedback...</p>
             </div>
 
-            <!-- JavaScript puts the feedback cards in here -->
             <ul id="review-list" class="review-list"></ul>
         </section>
 
@@ -286,27 +258,22 @@
         <p>Web Programming course project · Online Feedback Form</p>
     </footer>
 
-    <!-- ===================== POP-UP 1: QR CODE (shown on computers) ===================== -->
-    <!-- <dialog> is a pop-up window built into HTML. JavaScript opens it with showModal(). -->
     <dialog id="qr-dialog" class="share-dialog">
         <div class="share-box">
             <h2>Open on your phone</h2>
             <p class="muted">Point your phone's camera at the QR code.</p>
 
-            <!-- JavaScript fills in "src": a QR code picture of this page's address -->
             <img id="qr-image" alt="QR code that opens this website" class="qr" width="260" height="260">
 
             <p class="site-link"><a id="site-link" href="#" target="_blank"></a></p>
             <button type="button" id="copy-btn" class="btn btn-ghost">📋 Copy link</button>
 
-            <!-- method="dialog": a button in this form closes the pop-up, no JavaScript needed -->
             <form method="dialog">
                 <button class="btn btn-primary">Close</button>
             </form>
         </div>
     </dialog>
 
-    <!-- ===================== POP-UP 2: NFC STICKER (shown on Android phones) ===================== -->
     <dialog id="nfc-dialog" class="share-dialog">
         <div class="share-box">
             <h2>Write an NFC sticker</h2>
@@ -322,7 +289,6 @@
         </div>
     </dialog>
 
-    <!-- The pop-up message at the bottom of the screen -->
     <div id="toast" class="toast" role="status"></div>
 
     <script src="script.js"></script>
