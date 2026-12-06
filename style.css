@@ -1,0 +1,1078 @@
+/* =========================================================
+   1. COLORS (CSS variables)
+   Every color is written ONCE here. Dark mode only swaps these values.
+   ========================================================= */
+:root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --soft: #f8f9fa;
+    --text: #202124;
+    --muted: #5f6368;
+    --border: #dadce0;
+    --header-bg: #1b2a41;          /* dark navy for the top part */
+    --primary: #1a73e8;            /* blue: buttons and selected things */
+    --primary-dark: #1558b0;
+    --primary-soft: #e8f0fe;       /* very light blue backgrounds */
+    --focus-ring: rgba(26, 115, 232, 0.25);
+    --on-primary: #ffffff;         /* text color on top of the primary color */
+    --star: #f5a623;
+    --danger: #d93025;
+    --success-bg: #e6f4ea;
+    --success-text: #137333;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* When <body> has the class "dark", these values replace the ones above */
+body.dark {
+    --bg: #121417;
+    --card: #1c1f24;
+    --soft: #16191d;
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --border: #2f343b;
+    --header-bg: #0e1726;
+    --primary: #8ab4f8;
+    --primary-dark: #aecbfa;
+    --primary-soft: rgba(138, 180, 248, 0.14);
+    --focus-ring: rgba(138, 180, 248, 0.3);
+    --on-primary: #0b1b33;
+    --success-bg: #1e3a2a;
+    --success-text: #81c995;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+    color-scheme: dark;            /* makes the browser's own inputs and dropdowns dark too */
+}
+
+/* =========================================================
+   2. BASICS
+   ========================================================= */
+* {
+    box-sizing: border-box;        /* padding and border are counted inside the width */
+    margin: 0;
+    padding: 0;
+}
+
+/* Anything with the "hidden" attribute is never shown, even if another rule sets display */
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;       /* the "Write a review" link scrolls smoothly */
+}
+
+body {
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.muted,
+.hint {
+    color: var(--muted);
+    font-weight: normal;
+    font-size: 0.9rem;
+}
+
+.small {
+    font-size: 0.8rem;
+}
+
+/* =========================================================
+   3. HERO (the dark top part)
+   ========================================================= */
+.hero {
+    background-color: var(--header-bg);
+    color: white;
+    padding: 0 20px 120px;         /* big bottom padding: the cards overlap this space */
+}
+
+.nav,
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.theme-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.theme-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.hero-content {
+    text-align: center;
+    padding: 24px 0 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);  /* min 2rem, grows with the screen, max 3.2rem */
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 18px 0 12px;
+}
+
+/* The word "matters" in the same gold as the stars */
+.highlight {
+    color: var(--star);
+}
+
+.hero-text {
+    opacity: 0.85;
+    font-size: 1.05rem;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    padding: 14px 22px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-stat strong {
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-stat span {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* =========================================================
+   4. PAGE LAYOUT (flexbox)
+   ========================================================= */
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;               /* on a small screen the cards go one under the other */
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1100px;
+    margin: -80px auto 0;          /* negative margin pulls the cards UP over the hero */
+    padding: 0 20px;
+}
+
+.card {
+    flex: 1 1 400px;               /* grow, shrink, start at 400px wide */
+    background-color: var(--card);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: background-color 0.3s;
+}
+
+.card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.card-head .muted {
+    white-space: nowrap;           /* keep "Step 1 of 3" on one line */
+}
+
+.head-right {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+/* "● Live" = we can reach the database. JavaScript adds "offline" when we can't. */
+.live {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    white-space: nowrap;
+}
+
+.live.offline {
+    background-color: rgba(217, 48, 37, 0.12);
+    color: var(--danger);
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 32px 20px;
+}
+
+/* =========================================================
+   5. THE STEP TRACKER  ① —— ② —— ③
+   ========================================================= */
+.stepper {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    margin: 20px 0 26px;
+}
+
+.stepper-item {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.stepper-item:last-child {
+    flex: none;                    /* the last one has no line after it */
+}
+
+/* The line between two circles (a pseudo-element, no extra HTML) */
+.stepper-item:not(:last-child)::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    margin: 0 10px;
+    border-radius: 3px;
+    background-color: var(--border);
+    transition: background-color 0.4s;
+}
+
+.stepper-dot {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background-color: var(--soft);
+    transition: all 0.3s;
+}
+
+/* The step you are on now */
+.stepper-item.active {
+    color: var(--text);
+}
+
+.stepper-item.active .stepper-dot {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 0 0 4px var(--focus-ring);
+}
+
+/* Finished steps: the number is replaced by a ✓ */
+.stepper-item.done .stepper-dot {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+    font-size: 0;                  /* hide the number... */
+}
+
+.stepper-item.done .stepper-dot::before {
+    content: "✓";                  /* ...and show a tick instead */
+    font-size: 1rem;
+}
+
+.stepper-item.done::after {
+    background-color: var(--primary);
+}
+
+/* Each step slides in when it appears */
+.step {
+    animation: slide-in 0.35s ease;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================================================
+   6. FORM FIELDS
+   ========================================================= */
+.field {
+    margin-bottom: 18px;
+    border: none;                  /* fieldsets have a border by default */
+    min-width: 0;                  /* lets a fieldset shrink on small phones */
+}
+
+label,
+legend {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+    width: 100%;
+    padding: 11px 14px;
+    font: inherit;
+    color: var(--text);
+    background-color: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+}
+
+/* :focus = the field you are typing in now */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* :user-invalid = a field the user already touched and filled in wrong */
+input:user-invalid,
+select:user-invalid {
+    border-color: var(--danger);
+}
+
+.check-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.check-line input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+}
+
+.counter {
+    text-align: right;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+/* JavaScript adds "warn" when the comment is almost full */
+.counter.warn {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.recap {
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    background-color: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+/* =========================================================
+   7. STAR RATING (only HTML + CSS make the stars work)
+   ========================================================= */
+.rating-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background-color: var(--soft);
+}
+
+.emoji-face {
+    font-size: 3.4rem;
+    line-height: 1;
+}
+
+/* JavaScript adds "bounce" every time a star is chosen */
+.emoji-face.bounce {
+    animation: bounce 0.5s ease;
+}
+
+@keyframes bounce {
+    0%   { transform: scale(0.5); }
+    60%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse;   /* HTML order 5,4,3,2,1 → shown as 1,2,3,4,5 */
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+/* Hide the round radio circles but keep them usable with the keyboard */
+.stars input {
+    position: absolute;
+    opacity: 0;
+}
+
+.stars label {
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--border);
+    cursor: pointer;
+    margin: 0;
+    transition: color 0.15s, transform 0.15s;
+}
+
+/* "~" means "every sibling AFTER this one".
+   Because the order is reversed, "after" = the stars on the LEFT.
+   So: the checked star + all stars to its left turn gold. Same on hover. */
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+    color: var(--star);
+}
+
+.stars label:hover {
+    transform: scale(1.2);
+}
+
+/* Keyboard users: show which star has focus */
+.stars input:focus-visible + label {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.mood {
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* =========================================================
+   8. RADIO + CHECKBOX "PILLS"
+   ========================================================= */
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+    margin: 0;
+    padding: 7px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;          /* very round = pill shape */
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.option:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.option input {
+    accent-color: var(--primary);  /* colors the browser's own radio/checkbox */
+}
+
+/* :has() = "a label that HAS a checked input inside" → highlight the whole pill */
+.option:has(input:checked) {
+    border-color: var(--primary);
+    background-color: var(--primary-soft);
+}
+
+/* =========================================================
+   9. BUTTONS
+   ========================================================= */
+.btn {
+    display: inline-block;
+    font: inherit;
+    font-weight: 600;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-ghost {
+    background-color: var(--soft);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn-light {
+    background-color: white;
+    color: var(--header-bg);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* A see-through button for the dark header */
+.btn-outline-light {
+    background-color: transparent;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* While sending, the button can't be clicked */
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+.form-nav {
+    display: flex;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+#next-btn {
+    margin-left: auto;             /* pushes the Next button to the right */
+}
+
+/* =========================================================
+   10. RESULTS: SUMMARY, BARS, MOST LIKED
+   ========================================================= */
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    margin: 18px 0 22px;
+    padding: 20px;
+    background-color: var(--soft);
+    border-radius: 10px;
+}
+
+.score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 110px;
+}
+
+.avg-score {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.avg-stars {
+    color: var(--star);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.bars {
+    flex: 1;
+    min-width: 180px;
+}
+
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.bar-row span:first-child {
+    width: 32px;                   /* same width for every "5 ★" label, so the bars line up */
+}
+
+.bar {
+    flex: 1;                       /* the bar takes all the free space in the row */
+    height: 10px;
+    background-color: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0;                      /* JavaScript changes this width, e.g. "60%" */
+    background-color: var(--star);
+    border-radius: 999px;
+    transition: width 0.7s ease;   /* the bar grows smoothly */
+}
+
+.bar-count {
+    width: 24px;
+    text-align: right;
+    color: var(--muted);
+}
+
+.top-liked {
+    margin-bottom: 22px;
+}
+
+.top-liked-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.top-liked-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background-color: var(--soft);
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.top-liked-list strong {
+    color: var(--primary);
+}
+
+/* =========================================================
+   11. RESULTS: SEARCH BAR + THE LIST OF FEEDBACK
+   ========================================================= */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.toolbar input {
+    flex: 1 1 100%;                /* the search box gets a full row */
+}
+
+.toolbar select {
+    flex: 1;                       /* the two dropdowns share the next row */
+}
+
+.showing {
+    margin: 8px 0 12px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 28px 0;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 3rem;
+}
+
+.review-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 620px;
+    overflow-y: auto;              /* scroll inside the card if there are many */
+    padding: 4px;
+}
+
+.review {
+    padding: 16px 18px;
+    background-color: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.review:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+/* The feedback that was just sent glows for a moment */
+.review.is-new {
+    animation: new-review 1.6s ease;
+}
+
+@keyframes new-review {
+    0% {
+        opacity: 0;
+        transform: translateY(-12px);
+        box-shadow: 0 0 0 3px var(--primary);
+    }
+    30% {
+        opacity: 1;
+        transform: translateY(0);
+        box-shadow: 0 0 0 3px var(--primary);
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+.review-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.review-who {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.review-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.review-stars {
+    color: var(--star);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.review-comment {
+    margin: 12px 0 10px;
+}
+
+.no-comment {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background-color: var(--primary-soft);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.tag-recommend {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+}
+
+.review-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+}
+
+.helpful-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.helpful-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* JavaScript adds "voted" after you click it */
+.helpful-btn.voted {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+.delete-btn {
+    font-size: 1rem;
+    padding: 4px 8px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    opacity: 0.5;
+    cursor: pointer;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.delete-btn:hover {
+    opacity: 1;
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+/* =========================================================
+   12. TOAST MESSAGE + CONFETTI
+   ========================================================= */
+.toast {
+    position: fixed;               /* stays in the same place even when you scroll */
+    left: 50%;
+    bottom: 24px;
+    z-index: 50;
+    max-width: 90vw;
+    padding: 14px 24px;
+    border-radius: 8px;
+    background-color: var(--text);   /* the opposite of the page: dark in light mode, light in dark mode */
+    color: var(--card);
+    font-weight: 600;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0;                    /* invisible... */
+    visibility: hidden;            /* ...and can't be clicked */
+    transform: translate(-50%, 30px);   /* -50% centers it, 30px puts it a bit lower */
+    transition: opacity 0.4s, transform 0.4s, visibility 0.4s;
+}
+
+/* JavaScript adds "show" → the toast fades in and slides up */
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Each confetti piece is a <span> that JavaScript creates */
+.confetti {
+    position: fixed;
+    top: -40px;
+    z-index: 100;
+    pointer-events: none;          /* you can still click things under it */
+    animation: fall 2.6s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(540deg);
+    }
+}
+
+/* =========================================================
+   13. POP-UP WINDOW: QR CODE + NFC
+   ========================================================= */
+.share-dialog {
+    margin: auto;                  /* center it on the screen */
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    max-width: 92vw;
+    background-color: var(--card);
+    color: var(--text);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* ::backdrop = the dark layer behind the pop-up */
+.share-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.share-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 380px;
+    max-width: 100%;
+    padding: 28px;
+    text-align: center;
+}
+
+/* The QR code always has a white frame, even in dark mode, so cameras can read it */
+.qr {
+    width: 260px;
+    height: 260px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: white;
+}
+
+.site-link a {
+    color: var(--primary);
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.share-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* =========================================================
+   14. DIFFERENT SCREEN SIZES (@media)
+   ========================================================= */
+
+/* Big screens: the form stays on screen while you scroll the reviews */
+@media (min-width: 900px) {
+    .form-card {
+        position: sticky;
+        top: 20px;
+    }
+}
+
+/* Phones */
+@media (max-width: 500px) {
+    .card {
+        padding: 20px;
+    }
+
+    .stepper-label {
+        display: none;             /* only the circles, the words don't fit */
+    }
+
+    .rating-box {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stars {
+        justify-content: center;
+    }
+
+    .hero-stat {
+        min-width: 0;
+        flex: 1 1 40%;
+    }
+}
+
+/* People who turned off animations in their computer settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .confetti {
+        display: none;
+    }
+}
