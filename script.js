@@ -36,6 +36,8 @@ const commentBox = document.getElementById("comment");
 const charCount = document.getElementById("char-count");
 const counter = document.getElementById("counter");
 const recap = document.getElementById("recap");
+const nameInput = document.getElementById("name");
+const anonymousBox = document.getElementById("anonymous");
 const toast = document.getElementById("toast");
 
 // The results
@@ -367,6 +369,19 @@ starInputs.forEach(function (star) {
     });
 });
 
+// "Continue as anonymous": switch the name box off, so no name is needed.
+// (A disabled field is skipped when the form is checked.)
+anonymousBox.addEventListener("change", function () {
+    nameInput.disabled = anonymousBox.checked;
+    if (anonymousBox.checked) {
+        nameInput.value = "";
+        nameInput.placeholder = "Anonymous";
+    } else {
+        nameInput.placeholder = "Your full name";
+        nameInput.focus();
+    }
+});
+
 // Live character counter (turns red when almost full)
 commentBox.addEventListener("input", function () {
     const length = commentBox.value.length;
@@ -381,6 +396,8 @@ form.addEventListener("reset", function () {
     ratingError.textContent = "";
     charCount.textContent = "0";
     counter.classList.remove("warn");
+    nameInput.disabled = false;
+    nameInput.placeholder = "Your full name";
 });
 
 // =========================================================
@@ -408,13 +425,13 @@ form.addEventListener("submit", async function (event) {
         liked.push(checkedBoxes[i].value);
     }
 
-    const realName = document.getElementById("name").value.trim() || "Anonymous";
-    const isAnonymous = document.getElementById("anonymous").checked;
+    const isAnonymous = anonymousBox.checked;
+    const realName = nameInput.value.trim() || "Anonymous";
 
     // One object = one row in the database
     const row = {
         id: crypto.randomUUID(),            // a random id like "3f2a…", no other review has it
-        name: isAnonymous ? "Anonymous" : realName,  // anonymous? the real name is never saved
+        name: isAnonymous ? "Anonymous" : realName,  // anonymous? no name is saved
         email: document.getElementById("email").value.trim(),
         anonymous: isAnonymous,
         category: document.getElementById("category").value,
@@ -446,7 +463,11 @@ form.addEventListener("submit", async function (event) {
     filterSelect.value = "all";
     sortSelect.value = "newest";
 
-    showToast(`Thank you, ${realName}! Your feedback was saved 🎉`);
+    if (isAnonymous) {
+        showToast("Thank you! Your feedback was saved 🎉");
+    } else {
+        showToast(`Thank you, ${realName}! Your feedback was saved 🎉`);
+    }
     launchConfetti();
 
     form.reset();

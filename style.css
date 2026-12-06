@@ -423,6 +423,16 @@ select:user-invalid {
     accent-color: var(--primary);
 }
 
+.field .check-line {
+    margin-top: 10px;              /* space between the name box and the checkbox */
+}
+
+/* A switched-off field (the name box when "anonymous" is ticked) */
+input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
 .counter {
     text-align: right;
     font-size: 0.8rem;

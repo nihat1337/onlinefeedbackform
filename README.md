@@ -29,7 +29,7 @@ Opening `index.html` straight from the laptop also works, but the QR code only w
 ## Features
 
 ### The form (3 steps)
-1. **About you:** name, email, "what are you rating?", "post anonymously"
+1. **About you:** name (or **🕶️ continue as anonymous**, no name needed), email, "what are you rating?"
 2. **Rating:** 1–5 stars, "would you recommend us?" (radio), "what did you like?" (checkboxes)
 3. **Comment:** a text box with a live character counter, plus a recap of what you're rating
 
@@ -43,8 +43,8 @@ Opening `index.html` straight from the laptop also works, but the QR code only w
 - The page **asks for new reviews every 5 seconds**. When someone else sends one, it pops in
   with a glow and a "💬 New feedback from …" message.
 - A **● Live** label shows that the database can be reached (● Offline when it can't).
-- **Privacy:** emails are saved but can't be read back by visitors. Anonymous reviews never
-  save the real name.
+- **Privacy:** emails are saved but can't be read back by visitors. Anonymous reviews don't
+  ask for a name at all.
 - **Delete:** you can delete only **your own** reviews. The database checks a secret code that
   only your browser knows.
 

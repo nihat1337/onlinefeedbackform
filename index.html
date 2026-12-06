@@ -90,6 +90,11 @@
                     <div class="field">
                         <label for="name">Your name</label>
                         <input type="text" id="name" name="name" placeholder="Your full name" required minlength="2">
+                        <!-- Ticking this switches the name box off, so no name is needed -->
+                        <label class="check-line">
+                            <input type="checkbox" id="anonymous" name="anonymous">
+                            🕶️ Continue as anonymous (don't show my name)
+                        </label>
                     </div>
 
                     <div class="field">
@@ -109,10 +114,6 @@
                         </select>
                     </div>
 
-                    <label class="check-line">
-                        <input type="checkbox" id="anonymous" name="anonymous">
-                        Hide my name in the public list (post anonymously)
-                    </label>
                 </div>
 
                 <!-- ---------- STEP 2: RATING ---------- -->
