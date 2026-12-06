@@ -1018,12 +1018,6 @@ select:user-invalid {
     word-break: break-all;
 }
 
-.share-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
 
 /* =========================================================
    14. DIFFERENT SCREEN SIZES (@media)

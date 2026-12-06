@@ -56,15 +56,16 @@ const emptyState = document.getElementById("empty-state");
 const emptyText = document.getElementById("empty-text");
 const reviewList = document.getElementById("review-list");
 
-// Sharing (QR code + NFC)
-const shareBtn = document.getElementById("share-btn");
-const shareDialog = document.getElementById("share-dialog");
+// "Open on your phone" (QR code) and "Write NFC sticker"
+const qrBtn = document.getElementById("qr-btn");
+const qrDialog = document.getElementById("qr-dialog");
 const qrImage = document.getElementById("qr-image");
 const siteLink = document.getElementById("site-link");
 const copyBtn = document.getElementById("copy-btn");
+const nfcOpenBtn = document.getElementById("nfc-open-btn");
+const nfcDialog = document.getElementById("nfc-dialog");
 const nfcBtn = document.getElementById("nfc-btn");
 const nfcHint = document.getElementById("nfc-hint");
-const closeDialogBtn = document.getElementById("close-dialog");
 
 const themeBtn = document.getElementById("theme-btn");
 
@@ -736,8 +737,21 @@ filterSelect.addEventListener("change", showList);
 sortSelect.addEventListener("change", showList);
 
 // =========================================================
-// 11. OPEN ON YOUR PHONE: QR CODE + NFC STICKER
+// 11. QR CODE (on computers) + NFC STICKER (on Android phones)
 // =========================================================
+
+// navigator.userAgent is a text in which the browser says what device it runs on
+const onPhone = navigator.userAgent.includes("iPhone") || navigator.userAgent.includes("Android");
+
+// Writing NFC stickers from a website only works in Chrome on Android phones
+const canWriteNfc = "NDEFReader" in window;
+
+// Show only the buttons that make sense on this device:
+// on a phone you are already "on your phone", so no QR code button there
+qrBtn.hidden = onPhone;
+nfcOpenBtn.hidden = !canWriteNfc;
+
+// ---- QR code: open this site on another device ----
 if (location.protocol === "file:") {
     // Opened as a file on a laptop: a phone can't open that, so no QR code
     qrImage.hidden = true;
@@ -749,20 +763,8 @@ if (location.protocol === "file:") {
     siteLink.textContent = SITE_URL.replace("https://", "");
 }
 
-// <dialog> is a pop-up window that HTML gives us for free
-shareBtn.addEventListener("click", function () {
-    shareDialog.showModal();
-});
-
-closeDialogBtn.addEventListener("click", function () {
-    shareDialog.close();
-});
-
-// A click on the dark area around the window also closes it
-shareDialog.addEventListener("click", function (event) {
-    if (event.target === shareDialog) {
-        shareDialog.close();
-    }
+qrBtn.addEventListener("click", function () {
+    qrDialog.showModal();
 });
 
 // Copy the link
@@ -778,15 +780,10 @@ copyBtn.addEventListener("click", async function () {
     }, 2000);
 });
 
-// NFC: only Chrome on Android phones can WRITE a sticker from a website.
-// (Reading is easy: almost every phone opens the link when it touches the sticker.)
-if ("NDEFReader" in window) {
-    nfcBtn.hidden = false;
-    nfcHint.textContent = "Press the button, then hold a blank NFC sticker to the back of your phone.";
-} else {
-    nfcHint.textContent = "NFC sticker: open this page in Chrome on an Android phone to write one, " +
-        "or use the free “NFC Tools” app with the link above.";
-}
+// ---- NFC sticker: save this site's address onto a blank sticker ----
+nfcOpenBtn.addEventListener("click", function () {
+    nfcDialog.showModal();
+});
 
 nfcBtn.addEventListener("click", async function () {
     try {
@@ -798,6 +795,15 @@ nfcBtn.addEventListener("click", async function () {
     } catch (error) {
         nfcHint.textContent = "❌ Couldn't write the sticker: " + error.message;
     }
+});
+
+// Both pop-ups: a click on the dark area around the window closes it
+[qrDialog, nfcDialog].forEach(function (dialog) {
+    dialog.addEventListener("click", function (event) {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
 });
 
 // =========================================================

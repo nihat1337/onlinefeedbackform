@@ -48,13 +48,14 @@ Opening `index.html` straight from the laptop also works, but the QR code only w
 - **Delete:** you can delete only **your own** reviews. The database checks a secret code that
   only your browser knows.
 
-### Open on your phone: QR code + NFC
-- The **📱 Open on your phone** button shows a **QR code** of the site's address. Point a phone
-  camera at it to open the site.
-- **📋 Copy link** copies the address.
-- **NFC sticker:** in Chrome on an Android phone, **📲 Write NFC sticker** saves the address onto
-  a blank NFC sticker. After that, any phone that taps the sticker opens the site.
-  (On other phones, write the sticker with the free "NFC Tools" app.)
+### Open on another device: QR code + NFC sticker
+- **On a computer**, the **📱 Open on your phone** button shows a **QR code** of the site's address
+  and a **📋 Copy link** button. Point a phone camera at the QR code to open the site.
+- **On a phone** that button is hidden, because you're already on your phone.
+- **NFC sticker:** on Android phones (Chrome), a **📲 Write NFC sticker** button saves the site's
+  address onto a blank NFC sticker (NTAG213/215/216). After that, any phone that taps the sticker
+  opens the site, like the stickers on restaurant tables. On iPhone, write the sticker with the
+  free "NFC Tools" app instead, because Apple doesn't let websites use NFC.
 
 ### Results
 - **Live numbers in the header:** number of reviews, average rating, % who would recommend
@@ -95,6 +96,9 @@ Opening `index.html` straight from the laptop also works, but the QR code only w
 - `event.preventDefault()`, `novalidate` + `checkValidity()` / `reportValidity()`
 - `<dialog>` + `showModal()`: a pop-up window built into HTML.
 - `navigator.clipboard.writeText()`: copies text. `NDEFReader`: writes an NFC sticker.
+- `navigator.userAgent`: the text where the browser says which device it runs on (used to hide
+  the QR button on phones).
+- `<form method="dialog">`: a button inside it closes the pop-up without any JavaScript.
 - `textContent` vs `innerHTML`: the user's words are added with `textContent`, so typed HTML or
   `<script>` shows as plain text and can't run.
 

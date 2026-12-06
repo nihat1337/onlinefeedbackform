@@ -49,7 +49,9 @@
             <div class="hero-buttons">
                 <!-- A link to a place on the same page: href="#id" -->
                 <a href="#form-card" class="btn btn-light">Write a review ↓</a>
-                <button type="button" id="share-btn" class="btn btn-outline-light">📱 Open on your phone</button>
+                <!-- JavaScript shows only the button that makes sense on this device -->
+                <button type="button" id="qr-btn" class="btn btn-outline-light" hidden>📱 Open on your phone</button>
+                <button type="button" id="nfc-open-btn" class="btn btn-outline-light" hidden>📲 Write NFC sticker</button>
             </div>
         </div>
     </header>
@@ -282,9 +284,9 @@
         <p>Web Programming course project · Online Feedback Form</p>
     </footer>
 
-    <!-- ===================== POP-UP: OPEN ON YOUR PHONE ===================== -->
+    <!-- ===================== POP-UP 1: QR CODE (shown on computers) ===================== -->
     <!-- <dialog> is a pop-up window built into HTML. JavaScript opens it with showModal(). -->
-    <dialog id="share-dialog" class="share-dialog">
+    <dialog id="qr-dialog" class="share-dialog">
         <div class="share-box">
             <h2>Open on your phone</h2>
             <p class="muted">Point your phone's camera at the QR code.</p>
@@ -293,15 +295,28 @@
             <img id="qr-image" alt="QR code that opens this website" class="qr" width="260" height="260">
 
             <p class="site-link"><a id="site-link" href="#" target="_blank"></a></p>
+            <button type="button" id="copy-btn" class="btn btn-ghost">📋 Copy link</button>
 
-            <div class="share-buttons">
-                <button type="button" id="copy-btn" class="btn btn-ghost">📋 Copy link</button>
-                <!-- Only shown on phones that can write NFC stickers (Chrome on Android) -->
-                <button type="button" id="nfc-btn" class="btn btn-ghost" hidden>📲 Write NFC sticker</button>
-            </div>
-            <p id="nfc-hint" class="muted small"></p>
+            <!-- method="dialog": a button in this form closes the pop-up, no JavaScript needed -->
+            <form method="dialog">
+                <button class="btn btn-primary">Close</button>
+            </form>
+        </div>
+    </dialog>
 
-            <button type="button" id="close-dialog" class="btn btn-primary">Close</button>
+    <!-- ===================== POP-UP 2: NFC STICKER (shown on Android phones) ===================== -->
+    <dialog id="nfc-dialog" class="share-dialog">
+        <div class="share-box">
+            <h2>Write an NFC sticker</h2>
+            <p class="muted">Save this site's address onto a blank NFC sticker (NTAG213, 215 or 216).
+                Then any phone that taps the sticker opens the site.</p>
+
+            <button type="button" id="nfc-btn" class="btn btn-primary">📲 Start writing</button>
+            <p id="nfc-hint" class="muted small">Press the button, then hold the sticker to the back of your phone.</p>
+
+            <form method="dialog">
+                <button class="btn btn-ghost">Close</button>
+            </form>
         </div>
     </dialog>
 
