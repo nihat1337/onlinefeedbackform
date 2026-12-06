@@ -98,8 +98,9 @@
                     </div>
 
                     <div class="field">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                        <label for="email">Email <span class="hint">(optional, only if you want a reply)</span></label>
+                        <!-- Not "required": it can stay empty. But if something is typed, type="email" checks it. -->
+                        <input type="email" id="email" name="email" placeholder="you@example.com">
                     </div>
 
                     <div class="field">

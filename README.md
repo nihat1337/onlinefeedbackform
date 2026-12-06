@@ -29,7 +29,7 @@ Opening `index.html` straight from the laptop also works, but the QR code only w
 ## Features
 
 ### The form (3 steps)
-1. **About you:** name (or **🕶️ continue as anonymous**, no name needed), email, "what are you rating?"
+1. **About you:** name (or **🕶️ continue as anonymous**, no name needed), email (optional), "what are you rating?"
 2. **Rating:** 1–5 stars, "would you recommend us?" (radio), "what did you like?" (checkboxes)
 3. **Comment:** a text box with a live character counter, plus a recap of what you're rating
 
